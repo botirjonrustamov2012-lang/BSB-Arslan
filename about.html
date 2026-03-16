@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solishtirish</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; color:#fff; }
+nav { position:fixed; top:0; left:0; right:0; z-index:99; display:flex; justify-content:space-between; align-items:center; padding:16px 50px; background:rgba(0,0,10,0.88); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,0.07); }
+.logo { font-family:'Bebas Neue'; font-size:26px; color:#f0c040; text-decoration:none; letter-spacing:3px; }
+nav ul { display:flex; gap:28px; list-style:none; }
+nav a { color:#aaa; text-decoration:none; font-size:13px; letter-spacing:2px; text-transform:uppercase; transition:color .3s; }
+nav a:hover, nav a.active { color:#f0c040; }
+
+/* HEADER - ko'k/qizil split */
+.ph { padding:130px 50px 70px; text-align:center; position:relative; overflow:hidden;
+  background: radial-gradient(ellipse 60% 100% at 20% 50%, rgba(37,99,235,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 100% at 80% 50%, rgba(220,38,38,0.2) 0%, transparent 60%),
+    linear-gradient(90deg, #05080e 0%, #090912 50%, #0e0505 100%); }
+.ph::before { content:''; position:absolute; top:0; bottom:0; left:50%; width:1px; background:linear-gradient(to bottom,transparent,rgba(240,192,64,0.4),transparent); }
+.ph-tag { display:inline-block; font-size:11px; letter-spacing:5px; text-transform:uppercase; color:#f0c040; border:1px solid rgba(240,192,64,0.25); padding:6px 20px; background:rgba(240,192,64,0.06); margin-bottom:16px; position:relative; z-index:1; }
+.ph h1 { font-family:'Bebas Neue'; font-size:clamp(60px,10vw,120px); letter-spacing:6px; margin-bottom:12px; position:relative; z-index:1; }
+.ph h1 .m{color:#4a9eff;} .ph h1 .vs{color:#f0c040;} .ph h1 .r{color:#ff5555;}
+.ph p { color:#777; font-size:14px; font-style:italic; position:relative; z-index:1; }
+
+/* INFO CARDS - diagonal pattern */
+.info-sec { padding:70px 50px;
+  background: repeating-linear-gradient(-55deg, transparent 0px, transparent 25px, rgba(255,255,255,0.012) 25px, rgba(255,255,255,0.012) 26px),
+    linear-gradient(90deg, #050d20 0%, #080e28 49%, #200808 51%, #280a0a 100%); }
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; max-width:1100px; margin:0 auto; }
+.ic { padding:40px; }
+.ic.m { background:rgba(8,20,50,0.8); border:1px solid rgba(74,158,255,0.15); }
+.ic.r { background:rgba(40,10,10,0.8); border:1px solid rgba(255,85,85,0.15); }
+.ic-tag { font-size:10px; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+.ic.m .ic-tag{color:#4a9eff;} .ic.r .ic-tag{color:#ff5555;}
+.ic-name { font-family:'Bebas Neue'; font-size:46px; line-height:1; margin-bottom:20px; }
+.ic-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ii { background:rgba(255,255,255,0.03); padding:12px 14px; border:1px solid rgba(255,255,255,0.05); }
+.ik { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:#444; margin-bottom:3px; }
+.iv { font-size:14px; font-weight:600; }
+.ic.m .iv{color:#4a9eff;} .ic.r .iv{color:#ff5555;}
+
+/* TABLE - qorong'u premium */
+.table-sec { padding:70px 50px;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(240,192,64,0.06) 0%, transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 59px, rgba(255,255,255,0.015) 60px),
+    repeating-linear-gradient(90deg, transparent 0, transparent 59px, rgba(255,255,255,0.01) 60px),
+    linear-gradient(180deg, #060610 0%, #07070e 100%); }
+.sec-lbl { font-size:11px; letter-spacing:5px; text-transform:uppercase; color:#f0c040; text-align:center; margin-bottom:10px; }
+.sec-ttl { font-family:'Bebas Neue'; font-size:50px; letter-spacing:4px; text-align:center; margin-bottom:36px; }
+.sec-ttl span{color:#f0c040;}
+.tabs { display:flex; gap:4px; justify-content:center; margin-bottom:28px; flex-wrap:wrap; }
+.tab { padding:9px 26px; font-size:11px; letter-spacing:3px; text-transform:uppercase; border:1px solid #1e1e2e; background:transparent; color:#666; cursor:pointer; font-family:'Poppins'; transition:all .3s; }
+.tab:hover, .tab.active { background:#f0c040; color:#000; border-color:#f0c040; }
+.tbl { overflow-x:auto; max-width:1100px; margin:0 auto; }
+table { width:100%; border-collapse:collapse; min-width:500px; }
+thead tr { background:rgba(240,192,64,0.06); border-bottom:1px solid rgba(240,192,64,0.2); }
+thead th { padding:15px 20px; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+thead th:first-child{text-align:left;color:#f0c040;} thead th:nth-child(2){color:#4a9eff;text-align:center;} thead th:nth-child(3){color:#ddd;text-align:center;} thead th:nth-child(4){color:#ff5555;text-align:center;}
+tbody tr { border-bottom:1px solid rgba(255,255,255,0.04); transition:background .2s; }
+tbody tr:hover{background:rgba(255,255,255,0.025);}
+tbody td { padding:14px 20px; font-size:14px; }
+tbody td:first-child{color:#666;font-size:12px;text-transform:uppercase;letter-spacing:1px;}
+tbody td:nth-child(2){text-align:center;color:#4a9eff;font-family:'Bebas Neue';font-size:22px;}
+tbody td:nth-child(3){text-align:center;}
+tbody td:nth-child(4){text-align:center;color:#ff5555;font-family:'Bebas Neue';font-size:22px;}
+.bm{display:inline-block;padding:2px 8px;font-size:10px;border-radius:2px;background:rgba(74,158,255,0.18);color:#4a9eff;font-family:'Poppins';}
+.br{display:inline-block;padding:2px 8px;font-size:10px;border-radius:2px;background:rgba(255,85,85,0.18);color:#ff5555;font-family:'Poppins';}
+.bd{display:inline-block;padding:2px 8px;font-size:10px;border-radius:2px;background:rgba(240,192,64,0.18);color:#f0c040;font-family:'Poppins';}
+
+/* BARS - kosmik fon */
+.bar-sec { padding:70px 50px;
+  background: radial-gradient(ellipse 50% 60% at 20% 50%, rgba(37,99,235,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 50%, rgba(220,38,38,0.1) 0%, transparent 60%),
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 35%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(2px 2px at 50% 80%, rgba(74,158,255,0.4) 0%, transparent 100%),
+    radial-gradient(2px 2px at 25% 75%, rgba(255,85,85,0.4) 0%, transparent 100%),
+    linear-gradient(180deg, #040410 0%, #060618 100%); }
+.bars { max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:28px; }
+.br-row {}
+.br-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
+.bv-m{color:#4a9eff;font-family:'Bebas Neue';font-size:28px;} .bv-r{color:#ff5555;font-family:'Bebas Neue';font-size:28px;}
+.blbl{color:#555;font-size:11px;letter-spacing:2px;text-transform:uppercase;}
+.br-track { display:flex; height:9px; overflow:hidden; background:rgba(255,255,255,0.04); }
+.bf-m{background:linear-gradient(90deg,#1a4480,#4a9eff);height:100%;}
+.bf-r{background:linear-gradient(90deg,#ff5555,#881a1a);height:100%;}
+
+footer { padding:34px 50px; background:#020207; border-top:1px solid rgba(240,192,64,0.12); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+footer nav ul { gap:22px; }
+.copy { font-size:12px; color:#333; }
+@media(max-width:700px){ nav{padding:14px 20px;} nav ul{gap:14px;} .info-sec,.table-sec,.bar-sec{padding:50px 20px;} .info-grid{grid-template-columns:1fr;} .ph::before{display:none;} footer{flex-direction:column;text-align:center;} }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">M×R</a>
+  <ul>
+    <li><a href="index.html">Bosh Sahifa</a></li>
+    <li><a href="gallery.html">Galeriya</a></li>
+    <li><a href="about.html" class="active">Solishtirish</a></li>
+    <li><a href="contact.html">Aloqa</a></li>
+  </ul>
+</nav>
+
+<div class="ph">
+  <span class="ph-tag">⚖️ Batafsil tahlil</span>
+  <h1><span class="m">MESSI</span> <span class="vs">VS</span> <span class="r">RONALDO</span></h1>
+  <p>Raqamlar hech qachon yolg'on gapirmaydi</p>
+</div>
+
+<section class="info-sec">
+  <div class="info-grid">
+    <div class="ic m">
+      <div class="ic-tag">Argentina • Barcelona № 10</div>
+      <h2 class="ic-name">LIONEL MESSI</h2>
+      <div class="ic-grid">
+        <div class="ii"><div class="ik">Tug'ilgan</div><div class="iv">24.06.1987</div></div>
+        <div class="ii"><div class="ik">Vatani</div><div class="iv">Rosario, ARG</div></div>
+        <div class="ii"><div class="ik">Bo'yi</div><div class="iv">170 sm</div></div>
+        <div class="ii"><div class="ik">Asosiy oyog'i</div><div class="iv">Chap oyoq</div></div>
+      </div>
+    </div>
+    <div class="ic r">
+      <div class="ic-tag">Portugaliya • Real Madrid № 7</div>
+      <h2 class="ic-name">CRISTIANO RONALDO</h2>
+      <div class="ic-grid">
+        <div class="ii"><div class="ik">Tug'ilgan</div><div class="iv">05.02.1985</div></div>
+        <div class="ii"><div class="ik">Vatani</div><div class="iv">Madeyra, POR</div></div>
+        <div class="ii"><div class="ik">Bo'yi</div><div class="iv">187 sm</div></div>
+        <div class="ii"><div class="ik">Asosiy oyog'i</div><div class="iv">O'ng oyoq</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="table-sec">
+  <div class="sec-lbl">Statistik jadval</div>
+  <div class="sec-ttl">Batafsil <span>Solishtirish</span></div>
+  <div class="tabs">
+    <button class="tab active" onclick="sw('klub',this)">Jami</button>
+    <button class="tab" onclick="sw('milliy',this)">Milliy Terma</button>
+    <button class="tab" onclick="sw('mukofot',this)">Mukofotlar</button>
+  </div>
+  <div class="tbl">
+    <table id="t-klub">
+      <thead><tr><th>Ko'rsatkich</th><th>🐐 Messi</th><th>G'olib</th><th>🦅 Ronaldo</th></tr></thead>
+      <tbody>
+        <tr><td>Jami goal</td><td>900</td><td><span class="br">RONALDO</span></td><td>965</td></tr>
+        <tr><td>Jami assist</td><td>401</td><td><span class="bm">MESSI</span></td><td>261</td></tr>
+        <tr><td>La Liga goal</td><td>672</td><td><span class="bm">MESSI</span></td><td>450</td></tr>
+        <tr><td>UCL goal</td><td>129</td><td><span class="br">RONALDO</span></td><td>140</td></tr>
+        <tr><td>Hat-triklar</td><td>60</td><td><span class="br">RONALDO</span></td><td>66</td></tr>
+        <tr><td>La Liga chempionligi</td><td>10</td><td><span class="bm">MESSI</span></td><td>3</td></tr>
+        <tr><td>UCL kuboklari</td><td>4</td><td><span class="br">RONALDO</span></td><td>5</td></tr>
+        <tr><td>Terma jamoa goallar</td><td>115</td><td><span class="br">RONALDO</span></td><td>143</td></tr>
+      </tbody>
+    </table>
+    <table id="t-milliy" style="display:none">
+      <thead><tr><th>Ko'rsatkich</th><th>🐐 Messi</th><th>G'olib</th><th>🦅 Ronaldo</th></tr></thead>
+      <tbody>
+        <tr><td>Jami o'yin</td><td>187</td><td><span class="bm">MESSI</span></td><td>130</td></tr>
+        <tr><td>Jami gol</td><td>109</td><td><span class="bd">TEN</span></td><td>130</td></tr>
+        <tr><td>Jahon Chempionati</td><td>✅ 2022</td><td><span class="bm">MESSI</span></td><td>—</td></tr>
+        <tr><td>Yevropa Chempionati</td><td>—</td><td><span class="br">RONALDO</span></td><td>✅ 2016</td></tr>
+        <tr><td>Copa America</td><td>2021, 2024</td><td><span class="bm">MESSI</span></td><td>—</td></tr>
+        <tr><td>JCh Oltin to'p</td><td>2 marta</td><td><span class="bm">MESSI</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+    <table id="t-mukofot" style="display:none">
+      <thead><tr><th>Ko'rsatkich</th><th>🐐 Messi</th><th>G'olib</th><th>🦅 Ronaldo</th></tr></thead>
+      <tbody>
+        <tr><td>Ballon d'Or</td><td>8</td><td><span class="bm">MESSI</span></td><td>5</td></tr>
+        <tr><td>FIFA Best</td><td>7</td><td><span class="bm">MESSI</span></td><td>5</td></tr>
+        <tr><td>UEFA Best</td><td>3</td><td><span class="br">RONALDO</span></td><td>4</td></tr>
+        <tr><td>Oltin Etik</td><td>6</td><td><span class="bm">MESSI</span></td><td>4</td></tr>
+        <tr><td>Bir yilda eng ko'p gol</td><td>91 (2012)</td><td><span class="bm">MESSI</span></td><td>69 (2013)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="bar-sec">
+  <div class="sec-lbl">Vizual tahlil</div>
+  <div class="sec-ttl">Raqamlar <span>Grafigi</span></div>
+  <div class="bars">
+    <div class="br-row"><div class="br-meta"><span class="bv-m">900</span><span class="blbl">Jami Goallar</span><span class="bv-r">965</span></div><div class="br-track"><div class="bf-m" style="width:45%"></div><div class="bf-r" style="width:55%"></div></div></div>
+    <div class="br-row"><div class="br-meta"><span class="bv-m">404</span><span class="blbl">Assistlar</span><span class="bv-r">261</span></div><div class="br-track"><div class="bf-m" style="width:60%"></div><div class="bf-r" style="width:40%"></div></div></div>
+    <div class="br-row"><div class="br-meta"><span class="bv-m">8</span><span class="blbl">Ballon d'Or</span><span class="bv-r">5</span></div><div class="br-track"><div class="bf-m" style="width:55%"></div><div class="bf-r" style="width:45%"></div></div></div>
+    <div class="br-row"><div class="br-meta"><span class="bv-m">129</span><span class="blbl">UCL Gollari</span><span class="bv-r">140</span></div><div class="br-track"><div class="bf-m" style="width:48%"></div><div class="bf-r" style="width:52%"></div></div></div>
+    <div class="br-row"><div class="br-meta"><span class="bv-m">112</span><span class="blbl">Penalty Goallar</span><span class="bv-r">181</span></div><div class="br-track"><div class="bf-m" style="width:40%"></div><div class="bf-r" style="width:60%"></div></div></div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="logo">M×R</a>
+  <nav><ul>
+    <li><a href="index.html">Bosh Sahifa</a></li>
+    <li><a href="gallery.html">Galeriya</a></li>
+    <li><a href="about.html">Solishtirish</a></li>
+    <li><a href="contact.html">Aloqa</a></li>
+  </ul></nav>
+  <p class="copy">© 2024 Messi × Ronaldo</p>
+</footer>
+<script>
+function sw(id,btn){ ['klub','milliy','mukofot'].forEach(t=>document.getElementById('t-'+t).style.display='none'); document.getElementById('t-'+id).style.display='table'; document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+</script>
+</body>
+</html>
